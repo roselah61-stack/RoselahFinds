@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -54,7 +55,8 @@ class AppTheme {
       colorScheme: scheme,
       scaffoldBackgroundColor: AppColors.surface,
       fontFamily: 'Inter',
-      splashFactory: InkSparkle.splashFactory,
+      // InkSparkle needs a shader file; plain ripples on web keep the web build self-contained.
+      splashFactory: kIsWeb ? InkRipple.splashFactory : InkSparkle.splashFactory,
       textTheme: const TextTheme(
         displaySmall: AppText.displayMobile,
         headlineLarge: AppText.headlineLg,
