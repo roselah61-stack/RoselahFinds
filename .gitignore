@@ -1,0 +1,13 @@
+# Secrets never committed
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+key.properties
+google-services.json
+GoogleService-Info.plist
+firebase-service-account*.json
+.DS_Store
+.idea/
+.vscode/
