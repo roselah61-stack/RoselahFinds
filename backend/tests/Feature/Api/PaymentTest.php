@@ -152,4 +152,15 @@ class PaymentTest extends TestCase
         $order = $this->placeOrder();
         $this->postJson('/api/v1/payments/initiate', ['order_id' => $order->id, 'method' => 'cash_on_delivery', 'idempotency_key' => 'abcdefgh1'])->assertUnprocessable();
     }
+
+    public function test_return_page_does_not_mark_anything_paid(): void
+    {
+        $order = $this->placeOrder();
+
+        $this->get('/payments/complete?status=successful&tx_ref='.$order->order_number)
+            ->assertOk()
+            ->assertSee('Return to the');
+
+        $this->assertNotSame('paid', $order->fresh()->payment_status->value);
+    }
 }
