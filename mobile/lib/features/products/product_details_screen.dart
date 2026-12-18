@@ -113,6 +113,7 @@ class _ProductBodyState extends ConsumerState<_ProductBody> {
       messenger.showSnackBar(SnackBar(
         content: Text('Added ${p.name} to your cart'),
         action: SnackBarAction(label: 'View cart', onPressed: () => context.push('/cart')),
+        persist: false, // a snackbar with an action would otherwise stay until dismissed
       ));
     } catch (e) {
       if (mounted) showError(context, e);
