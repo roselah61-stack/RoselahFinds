@@ -67,6 +67,9 @@ return [
 
     'timezone' => 'UTC',
 
+    // Times in the admin dashboard are shown in the store's local time (data is stored in UTC).
+    'display_timezone' => env('APP_DISPLAY_TIMEZONE', 'Africa/Kampala'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration

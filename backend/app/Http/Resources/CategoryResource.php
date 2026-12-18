@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Support\Media;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -14,7 +15,7 @@ class CategoryResource extends JsonResource
             'name' => $this->name,
             'slug' => $this->slug,
             'description' => $this->description,
-            'image_url' => $this->image_url,
+            'image_url' => Media::url($this->image_url),
             'parent_id' => $this->parent_id,
             'products_count' => $this->whenCounted('products'),
             'children' => CategoryResource::collection($this->whenLoaded('children')),

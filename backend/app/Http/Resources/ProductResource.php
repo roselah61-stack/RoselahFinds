@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Services\PricingService;
+use App\Support\Media;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -47,7 +48,7 @@ class ProductResource extends JsonResource
             'original_price' => Money::make($price['original_price']),
             'discount_percent' => $price['original_price'] ? (int) round(100 - $price['unit_price'] * 100 / $price['original_price']) : null,
             'promotion' => $price['promotion'],
-            'images' => $this->images->map(fn ($i) => ['id' => $i->id, 'url' => $i->url, 'alt' => $i->alt ?? $this->name]),
+            'images' => $this->images->map(fn ($i) => ['id' => $i->id, 'url' => Media::url($i->url), 'alt' => $i->alt ?? $this->name]),
             'category' => $this->category ? ['id' => $this->category->id, 'name' => $this->category->name, 'slug' => $this->category->slug] : null,
             'collections' => $this->collections->where('is_published', true)->map(fn ($c) => ['id' => $c->id, 'name' => $c->name, 'slug' => $c->slug])->values(),
             'has_variants' => $this->has_variants,

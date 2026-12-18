@@ -31,7 +31,7 @@ class OrderController extends Controller
 
     public function show(Request $request, Order $order): OrderResource
     {
-        $this->authorize('view', $order);
+        $this->authorize('viewOwn', $order);
 
         return new OrderResource($order->load(['items.product', 'statusHistory', 'delivery', 'payments']));
     }
@@ -39,7 +39,7 @@ class OrderController extends Controller
     /** Customers may cancel only before the store confirms the order. */
     public function cancel(Request $request, Order $order, OrderService $orders): OrderResource
     {
-        $this->authorize('view', $order);
+        $this->authorize('viewOwn', $order);
         if ($order->status !== OrderStatus::Pending) {
             throw new BusinessRuleException('This order has already been confirmed. Please contact us to change it.');
         }

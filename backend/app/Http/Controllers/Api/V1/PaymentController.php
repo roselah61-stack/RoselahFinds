@@ -19,7 +19,7 @@ class PaymentController extends Controller
     public function initiate(InitiatePaymentRequest $request): JsonResponse
     {
         $order = Order::findOrFail($request->integer('order_id'));
-        $this->authorize('view', $order);
+        $this->authorize('viewOwn', $order);
 
         $payment = $this->payments->initiate(
             $order,
@@ -34,7 +34,7 @@ class PaymentController extends Controller
     /** The app polls this. Each call re-checks with the provider; the app's own view is never trusted. */
     public function show(Request $request, Payment $payment): PaymentResource
     {
-        $this->authorize('view', $payment->order);
+        $this->authorize('viewOwn', $payment->order);
 
         return new PaymentResource($this->payments->refresh($payment));
     }

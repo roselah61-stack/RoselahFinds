@@ -21,7 +21,18 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        foreach ([\App\Models\Product::class, \App\Models\Category::class, \App\Models\Collection::class, \App\Models\Promotion::class, \App\Models\Banner::class, \App\Models\DeliveryZone::class, \App\Models\ProductVariant::class] as $model) {
+            $model::observe(\App\Observers\AdminAuditObserver::class);
+        }
+
+        // N+1 guard: strict for the mobile API (tests fail on a missed eager load), logged elsewhere.
         Model::preventLazyLoading(! $this->app->isProduction());
+        Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation) {
+            if (request()->is('api/*')) {
+                throw new \Illuminate\Database\LazyLoadingViolationException($model, $relation);
+            }
+            logger()->debug('Lazy loaded '.$model::class.'::'.$relation);
+        });
         Model::preventSilentlyDiscardingAttributes(! $this->app->isProduction());
 
         RateLimiter::for('api', fn (Request $r) => Limit::perMinute(120)->by($r->user()?->id ?: $r->ip()));

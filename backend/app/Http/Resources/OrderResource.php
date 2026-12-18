@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Enums\OrderStatus;
+use App\Support\Media;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -28,7 +29,7 @@ class OrderResource extends JsonResource
             'delivery_fee' => Money::make($this->delivery_fee),
             'total' => Money::make($this->total),
             'item_count' => $this->whenLoaded('items', fn () => $this->items->sum('quantity'), $this->items_count ?? null),
-            'preview_image' => $this->whenLoaded('items', fn () => $this->items->first()?->image_url),
+            'preview_image' => $this->whenLoaded('items', fn () => Media::url($this->items->first()?->image_url)),
             'contact' => ['name' => $this->contact_name, 'phone' => $this->contact_phone, 'email' => $this->contact_email],
             'shipping_address' => $this->shipping_address,
             'delivery_instructions' => $this->delivery_instructions,
@@ -40,7 +41,7 @@ class OrderResource extends JsonResource
                 'variant' => $i->variant_name,
                 'sku' => $i->sku,
                 'options' => $i->options,
-                'image_url' => $i->image_url,
+                'image_url' => Media::url($i->image_url),
                 'unit_price' => Money::make($i->unit_price),
                 'quantity' => $i->quantity,
                 'line_total' => Money::make($i->line_total),

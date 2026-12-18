@@ -68,7 +68,7 @@ class SettingsService
             'phone' => $this->get('store.phone'),
             'whatsapp' => $this->get('store.whatsapp'),
             'address' => $this->get('store.address'),
-            'logo_url' => $this->get('store.logo_url'),
+            'logo_url' => \App\Support\Media::url($this->get('store.logo_url')),
             'about' => $this->get('store.about'),
             'currency' => $this->get('store.currency'),
             'minimum_order' => (int) $this->get('checkout.minimum_order', 0),

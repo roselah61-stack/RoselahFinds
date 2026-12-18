@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Support\Media;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -22,7 +23,7 @@ class CartResource extends JsonResource
                 'name' => $l['variant']->product->name,
                 'variant' => $l['variant']->product->has_variants ? $l['variant']->displayName() : null,
                 'options' => $l['variant']->product->has_variants ? ($l['variant']->options ?? null) : null,
-                'image_url' => $l['variant']->product->primaryImage?->url,
+                'image_url' => Media::url($l['variant']->product->primaryImage?->url),
                 'unit_price' => Money::make($l['price']['unit_price']),
                 'original_price' => Money::make($l['price']['original_price']),
                 'line_total' => Money::make($l['lineTotal']),

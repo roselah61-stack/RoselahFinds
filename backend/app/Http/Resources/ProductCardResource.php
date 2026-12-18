@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Services\PricingService;
+use App\Support\Media;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -20,7 +21,7 @@ class ProductCardResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'slug' => $this->slug,
-            'image_url' => $this->primaryImage?->url,
+            'image_url' => Media::url($this->primaryImage?->url),
             'price' => Money::make($price['unit_price']),
             'original_price' => Money::make($price['original_price']),
             'discount_percent' => $price['original_price'] ? (int) round(100 - $price['unit_price'] * 100 / $price['original_price']) : null,
